@@ -50,3 +50,20 @@ print("result1:", result1)
 
 result2 = greeting('John')
 print("result2:", result2)
+
+
+print("========== Keyword va Default Arguments ========")
+
+
+#  DEFINE
+def give_greet(name, age=25):
+    print("give_greet is executed")
+    return f"Hi {name}, you are {age} years old!"
+
+
+# CALL
+result1 = give_greet(name="Adam", age=22)
+print("result1:", result1)
+
+result2 = give_greet("John")
+print("result2:", result2)
