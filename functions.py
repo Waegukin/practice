@@ -5,7 +5,7 @@
 (4) Scope
 '''
 
-print("=+=+=+=+=+ DEFINE vs  CALL =+=+=+=+=+=+")
+print("========== DEFINE vs  CALL ============")
 # build in function > print() type()
 # Function - reusable block of code!
 # Instead of block {} in JAVA, Python uses indentation!
@@ -67,3 +67,18 @@ print("result1:", result1)
 
 result2 = give_greet("John")
 print("result2:", result2)
+
+
+print("======= Scope ========")
+b = 100  # 3
+
+# DEFINE
+
+
+def calculate(a, b):  # 2
+    c = a * b  # 1
+    print(f"the c value: {c}")
+
+
+# CALL
+calculate(5, 50)
