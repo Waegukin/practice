@@ -1,7 +1,7 @@
 ''' CLASS 
  (1) Class nima?
  (2) Ordinary va Static properties
- (3) Special, Maxsus method lar
+ (3) Special, Maxsus (magic) method lar
 '''
 
 print("===== Class nima? ======")
@@ -11,7 +11,7 @@ print("===== Class nima? ======")
 # Structure > state & constructor & method
 
 
-class Person():
+class Person():  # Person classi orqali
     # state
     message = "class state property"
 
@@ -43,7 +43,7 @@ print("person1.name:", person1.name)
 # \/
 # ordinary method
 person1.introduce()
-person2.say_age()
+person3.say_age()
 
 
 print("===== Static properties ======")
@@ -53,3 +53,47 @@ print("new_message:", new_message)
 
 # static method
 Person.explain()
+
+
+print("===== Special, Maxsus (magic) method lar ======")
+# Python ning eng ko'p ishlatiladigan special/maxsus method lari:
+# __init__ __new__ __str__ __call__ __getitem__ __eq__ __len__ ...add()
+
+
+class Car():
+    # state
+    description = "This class makes cars"
+
+    # constructor
+    def __new__(cls, *args):
+        print("*__new__*")
+        return super().__new__(cls)
+
+    def __init__(self, name, year):
+        self.name = name
+        self.year = year
+
+    # method
+
+    def start_engine(self):
+        print(f"the {self.name} started engine!")
+
+    def stop_engine(self):
+        print(f"the {self.name} stopped engine!")
+
+    def __str__(self):
+        return f"{self.name} was produced in {self.year} year!"
+
+    def __call__(self):
+        print("Object called as function!")
+        return True
+
+
+my_car = Car("Ferrari", 2025)
+my_car.start_engine()
+my_car.stop_engine()
+
+print("------")
+your_car = Car("Toyota", 2026)
+print(your_car)
+your_car()  # CALL
