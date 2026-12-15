@@ -36,3 +36,15 @@ print("result2:", result2)
 
 
 print("===== Error handling system ======")
+car_dict = dict(name="Toyota", year=2026, electric=True)
+
+try:
+    print("passed here")
+    result = car_dict["origin"]
+    print("result:", result)
+except KeyError as err:
+    print("No origin satate property found:", err)
+else:  # try dagi hammasi to'g'ri bo'lsa ishga tushadi
+    print("Executed successfully without errors")
+finally:  # bu xato bor yoki yo'q bolsa ha chiqasdi
+    print("Final closing logic")
