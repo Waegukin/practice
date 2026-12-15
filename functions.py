@@ -76,7 +76,7 @@ b = 100  # 3
 
 
 def calculate(a, b):  # 2
-    c = a * b  # 1
+    c = a * b  # 1   # priority
     print(f"the c value: {c}")
 
 
